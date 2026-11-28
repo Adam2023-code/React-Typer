@@ -1,20 +1,25 @@
 import React, { useState } from 'react';
+import './TypeRacer.css';
 
 function Auth({ setToken }) {
   const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage('');
+    setLoading(true);
 
     const endpoint = isLogin
         ? 'http://localhost:4001/api/login'
         : 'http://localhost:4001/api/register';
     
     try {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
         const response = await fetch(endpoint, {
           method: 'POST',
           headers: {
@@ -44,7 +49,9 @@ function Auth({ setToken }) {
     } catch (error) {
         console.error('Connection error:', error);
         setMessage('Failed to connect to the server. Is the backend running?');
-        
+    } finally {
+      // Ensures the button doesn't get stuck spinning.
+      setLoading(false);
     }
   };
   return (
@@ -82,8 +89,10 @@ function Auth({ setToken }) {
                     required
                 />
                 </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap:'12px'}}>
                 <button 
                 type="submit"
+                disabled={loading}
                 style={{
                   backgroundColor: '#1d4ed8',
                   color: '#ffffff',
@@ -91,10 +100,19 @@ function Auth({ setToken }) {
                   border: 'none',
                   borderRadius: '4px',
                   fontWeight: 'bold',
-                  cursor: 'pointer'
+                  cursor: loading ? 'not-allowed' : 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  opacity: loading ? 0.85 : 1
                 }}
                 >
-                {isLogin ? 'Login' : 'Register'}</button>
+                {loading ? (isLogin ? 'Logging in...' : 'Registering...') : (isLogin ? 'Login' : 'Register') }
+                </button>
+
+                {loading && <span className="blue-spinner"/>}
+                </div>
         </form>
 
         <button
