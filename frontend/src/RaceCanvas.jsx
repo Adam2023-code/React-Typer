@@ -31,8 +31,8 @@ const RaceCanvas = ({ players = [], playersPct = {} }) => {
                 const targetX = padding + targetPct * trackWidth;
 
 
-                const user_x = targetPct * (canvas.width - 60);
-                const user_y = 40 + (index * laneHeight);
+                // const user_x = targetPct * (canvas.width - 60);
+                // const user_y = 40 + (index * laneHeight);
 
 
                 if (currentPositionsRef.current[playerId] === undefined) {
@@ -101,6 +101,8 @@ const RaceCanvas = ({ players = [], playersPct = {} }) => {
     return (
         <canvas
             ref={canvasRef}
+            role="img"
+            aria-label="Live typing race track showing player car positions"
             width={700}
             height={Math.max(players.length * 60 + 30, 90)}
             style={{

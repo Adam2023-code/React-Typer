@@ -28,7 +28,8 @@ const CheckedInput = ({ expectedWord, onInputChange, onWordMatch, onMistake, onC
 
   return (
     <>
-      <input ref={userInput} defaultValue="" 
+      <input ref={userInput} defaultValue=""
+      aria-label="Typing input area for the race"
       onChange={handleTypingEvent} 
       disabled = {disabled}
       placeholder={disabled ? `Starting in ${countdown}...` : "Type here..."}

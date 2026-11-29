@@ -89,9 +89,9 @@ const TypeRacer = ({ quote, onFinish, racerState, ...props }) => {
     return (
       <div className="racer-container">
         <div className="font-controls" style={{ marginBottom: '10px', textAlign: 'center'}}>
-          <button onClick={decreaseFontSize}>A-</button>
+          <button aria-label="Decrease font size" onClick={decreaseFontSize}>A-</button>
           <span style={{ margin: '0 10px' }}>{fontSize}px</span>
-          <button onClick={increaseFontSize}>A+</button>
+          <button aria-label="Increase font size" onClick={increaseFontSize}>A+</button>
         </div>
 
         <ActiveRacer 

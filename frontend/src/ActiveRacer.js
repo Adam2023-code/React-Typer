@@ -205,6 +205,7 @@ const ActiveRacer = ({ quote, onFinish, emit, playerId, players, playersPct, hig
   >
     <div style={{ textAlign: 'right', marginBottom: '10px' }}>
       <button
+        aria-label="Toggle dark mode theme"
         type="button"
         onClick={toggleDarkMode}
         className="theme-toggle-btn"
@@ -214,6 +215,7 @@ const ActiveRacer = ({ quote, onFinish, emit, playerId, players, playersPct, hig
       </button>
 
       <button
+        aria-label="Toggle game statistics display"
         type="button"
         onClick={() => setShowStats(prev => !prev)}
         className="theme-toggle-btn"
@@ -233,6 +235,7 @@ const ActiveRacer = ({ quote, onFinish, emit, playerId, players, playersPct, hig
       ) : null}
 
       <form>
+        <section aria-label="Race passage to type">
         <CheckedQuote
           quoteMap={quoteMap}
           currentWordIndex={wordIndex}
@@ -241,6 +244,7 @@ const ActiveRacer = ({ quote, onFinish, emit, playerId, players, playersPct, hig
           typingIntervals={typingIntervals}
           fontSize={fontSize}
         />
+      </section>
         <CheckedInput
           expectedWord={currentWord}
           onInputChange={setCurrentInput}
