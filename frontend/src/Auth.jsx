@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, usEffect } from 'react';
 import './TypeRacer.css';
 
 function Auth({ setToken }) {
@@ -7,6 +7,7 @@ function Auth({ setToken }) {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,15 +31,16 @@ function Auth({ setToken }) {
         
         const data = await response.json();
 
-        if (data.success) {
-          setMessage(data.message);
-
           if (isLogin && data.token) {
             sessionStorage.setItem('token', data.token);
             setToken(data.token);
+            setMessage('Logged in successfully!');
             console.log('Token successfully saved to sessionStorage!');
+          } else if (!isLogin) {
+            setToast(data.message || 'User registered successfully!');
+            setIsLogin(true);
           }
-        } else {
+         else {
           if (data.errors && data.errors.length > 0) {
             const allErrors = data.errors.map(err => err.msg).join(' | ');
             setMessage(allErrors);
@@ -65,6 +67,17 @@ function Auth({ setToken }) {
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
     }}
     >
+      {toast && (
+        <div 
+        className="blue-toast"
+        onClick={() => setToast('')}
+        style={{cursor: 'pointer'}}
+        title="Click to dismiss"
+      >
+        {toast}
+        </div>
+      )
+    }
         <h2>{isLogin ? 'Login' : 'Register'}</h2>
         {message && <p className="auth-message">{message}</p>}
 
