@@ -1,4 +1,4 @@
-import React, { useState, usEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './TypeRacer.css';
 
 function Auth({ setToken }) {
@@ -8,6 +8,14 @@ function Auth({ setToken }) {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState('');
+
+  const usernameRef = useRef(null);
+
+  useEffect(() => {
+    if (usernameRef.current) {
+      usernameRef.current.focus();
+    }
+  }, [isLogin]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,6 +64,20 @@ function Auth({ setToken }) {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setToast('');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [toast]);
+  
   return (
     <div className="auth-container"
     style={{
@@ -87,6 +109,7 @@ function Auth({ setToken }) {
             <div style = {{ marginBottom: '12px' }}>
                 <label>Username: </label>
                 <input
+                    ref={usernameRef}
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}

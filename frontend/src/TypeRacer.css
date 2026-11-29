@@ -128,3 +128,14 @@
     transfrom: translateY(0);
   }
 }
+input:focus,
+button:focus-visible,
+.auth-container a:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+  border-color: #1d4ed8;
+}
+
+button:focus {
+  background-color: #1e40af;
+}
