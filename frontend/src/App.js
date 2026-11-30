@@ -6,6 +6,7 @@ import RacerStates from './RacerStates';
 import TypeRacer from './TypeRacer';
 import 'normalize.css';
 import './App.css';
+import flagLogo from './flag.png';
 
 const socket = io('http://localhost:4001');
 
@@ -58,7 +59,13 @@ const App = () => {
 
   return (
     <div id="page">
-      <header>
+      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px'}}>
+        <img
+        src={flagLogo}
+        alt="ReactRacer checkered racing flag logo"
+        width="32"
+        height="32"
+        />
         <h1>ReactRacer</h1>
       </header>
 
