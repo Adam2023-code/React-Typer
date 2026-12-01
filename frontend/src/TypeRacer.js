@@ -21,6 +21,7 @@ const TypeRacer = ({ quote, onFinish, racerState, ...props }) => {
   const [streak, setStreak] = useState(0);
   const [multiplier, setMultiplier] = useState(1);
   const [showPBNotification, setShowPBNotification] = useState(false);
+  const [showToast, setShowToast] = useState(false);
 
 
   const increaseFontSize = () => {
@@ -35,6 +36,21 @@ const TypeRacer = ({ quote, onFinish, racerState, ...props }) => {
     const saved = localStorage.getItem('personalBestWPM');
     return saved ? Number(saved) : 0;
   });
+
+  const handleShareResult = () => {
+    const shareText = `I just hit ${wpm} WPM with ${accuracy}% accuracy on ReactRacer!`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText)
+        .then(() => {
+          setShowToast(true);
+          setTimeout(() => setShowToast(false), 3000);
+        })
+        .catch((err) => {
+          console.error("Failed to copy result: ", err);
+        });
+    }
+  };
 
   useEffect (() => {
     if (!socket) return;
@@ -109,6 +125,29 @@ const TypeRacer = ({ quote, onFinish, racerState, ...props }) => {
     });
 
     return (
+      <>
+
+      {showToast && (
+        <div
+        role="status"
+        aria-live="polite"
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          padding: '10px 16px',
+          backgroundColor: '#1d4ed8',
+          color: '#ffffff',
+          borderRadius: '8px',
+          fontSize: '0.9rem',
+          fontWeight: '600',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+          zIndex: 1000
+        }}
+        >
+        Result copied to clipboard!
+        </div>
+      )}
+
       <div className="game-over">
         {showPBNotification && (
           <div style={{
@@ -126,8 +165,29 @@ const TypeRacer = ({ quote, onFinish, racerState, ...props }) => {
         <h2>
           {`Race Over! Congrats, you typed ${wpm} words per minute and your accuracy was ${accuracy}%!`}
         </h2>
+        <button
+          type="button"
+          onClick={handleShareResult}
+          style={{
+            marginTop: '12px',
+            padding: '8px 16px',
+            backgroundColor: '#1d4ed8',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: '6px',
+            fontSize: '0.9rem',
+            fontWeight: '600',
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}
+          >
+            Copy Share Result
+          </button>
         {/* <p>Player {winnerplayerId} won the race!</p> */}
       </div>
+      </>
     );
   }
 
