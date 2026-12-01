@@ -22,6 +22,7 @@ const TypeRacer = ({ quote, onFinish, racerState, ...props }) => {
   const [multiplier, setMultiplier] = useState(1);
   const [showPBNotification, setShowPBNotification] = useState(false);
 
+
   const increaseFontSize = () => {
     setFontSize((prevSize) => Math.min(prevSize + 4, 48));
   }
